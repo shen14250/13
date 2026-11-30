@@ -1,0 +1,36 @@
+{
+  "_note": "编译命令、错误分类与可复现构建字段字典（示例，不冒充正式案例结果）。result.json 按此结构产出。",
+  "compile_commands": {
+    "pdflatex_chain": ["pdflatex", "pdflatex", "bibtex", "pdflatex", "pdflatex"],
+    "xelatex_chain": ["xelatex", "xelatex", "biber", "xelatex", "xelatex"],
+    "note": "按模板要求选链，交叉引用与参考文献编号稳定后停止"
+  },
+  "error_classification": {
+    "undefined_control_sequence": "未定义命令（缺宏包/拼写错误）",
+    "missing_package": "缺宏包/类文件",
+    "undefined_reference": "\\ref/\\cite 未解析",
+    "math_error": "公式环境不匹配/符号错误/上下标缺失",
+    "table_error": "列对齐符数量不符/环境未闭合/列宽溢出",
+    "float_error": "浮动体位置/题注/跨页表格问题",
+    "template_missing": "模板必填项缺失"
+  },
+  "fix_example": {
+    "file": "main.tex",
+    "line": 42,
+    "error_type": "undefined_control_sequence",
+    "root_cause": "使用了 \\bm 但未加载 bm 宏包",
+    "fix": "导言区加入 \\usepackage{bm}",
+    "after": "该行编译通过"
+  },
+  "result_fields": {
+    "case_id": "<from /input/case.json>",
+    "status": "success | partial | failed",
+    "output_contract": {},
+    "sources": [{"file": "main.tex", "role": "主文件"}],
+    "fixes": [{"file": "", "line": 0, "error_type": "", "root_cause": "", "fix": "", "after": ""}],
+    "build": {"tex_distribution": "", "packages": [], "fonts": [], "commands": [], "passes": 0},
+    "compile_log": "<关键日志摘要>",
+    "previews": ["<PDF/PNG 路径>"],
+    "uncertainty": [], "change_log": []
+  }
+}
