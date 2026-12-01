@@ -1,0 +1,16 @@
+{
+  "_note": "完整结果骨架与错误词表，不是正式案例答案；编译状态必须来自实际运行。",
+  "_error_classification": ["undefined_control_sequence", "missing_package", "undefined_reference", "math_error", "table_error", "float_error", "template_missing"],
+  "case_id": "<from /input/case.json>",
+  "status": "success | partial | failed",
+  "status_reason": "<实际编译与交付状态>",
+  "output_contract": {},
+  "sources": [{"file": "<主文件或子文件名>", "role": "main | chapter | bibliography | class | style | figure", "path": "/app/output/<实际交付路径>"}],
+  "fixes": [{"file": "<实际源文件>", "line": "<原行号或 null>", "error_type": "<受控错误类型>", "root_cause": "<根因>", "fix": "<实际修复>", "after": "<重编译结果>"}],
+  "build": {"tex_distribution": "<发行版与版本或 unavailable>", "packages": ["<实际宏包>"], "fonts": ["<实际字体>"], "commands": ["<实际执行命令>"], "passes": "<实际编译轮次>"},
+  "compile_log": "<最终编译日志摘要与日志文件路径>",
+  "previews": ["<由最终源码生成的 PDF 或 PNG 实际路径>"],
+  "sources_material": [{"path": "<原始输入材料路径>", "how": "<读取方式>"}],
+  "uncertainty": [{"item": "<缺失依赖或未解决警告>", "why": "<原因>", "action": "<处置>"}],
+  "change_log": [{"time": "<ISO 时间>", "what": "<改动>", "why": "<原因>"}]
+}
